@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package api.krtplate.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "krtplate/api/krtplate/v1;v1";
+option java_multiple_files = true;
+option java_package = "api.krtplate.v1";
+
+service Krtplate {
+  rpc CreateUser (CreateUserRequest) returns (CreateUserReply) {
+    option (google.api.http) = {
+      post: "/v1/users"
+      body: "*"
+    };
+  }
+  rpc GetUser (GetUserRequest) returns (GetUserReply) {
+    option (google.api.http) = {
+      get: "/v1/users/{id}"
+    };
+  }
+  rpc SendEvent (SendEventRequest) returns (SendEventReply) {
+    option (google.api.http) = {
+      post: "/v1/events"
+      body: "*"
+    };
+  }
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string email = 2;
+}
+
+message CreateUserReply {
+  int64 id = 1;
+  string username = 2;
+}
+
+message GetUserRequest {
+  int64 id = 1;
+}
+
+message GetUserReply {
+  int64 id = 1;
+  string username = 2;
+  string email = 3;
+}
+
+message SendEventRequest {
+  string topic = 1;
+  string message = 2;
+}
+
+message SendEventReply {
+  bool success = 1;
+}
